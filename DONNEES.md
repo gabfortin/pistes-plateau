@@ -37,6 +37,10 @@ coordonnées recopiées telles quelles) ; ils restent dans l'historique git.
 du relevé. Hochelaga (Fullum – Du Havre, Du Havre – Desjardins) et Ontario
 (Saint-Urbain – Atateken), ajoutées le 13 novembre 2026, suivent l'axe de la rue
 dans la Géobase entre les carrefours nommés (pas le côté exact de la piste).
+Même chose pour Rouen (Gascon – Bennett, Gascon – D'Iberville), Larivière
+(De Lorimier – Parthenais – Fullum – Dufresne) et Dufresne (Larivière –
+Rouen), ajoutées le 27 novembre 2026 ; le « Lien Dufresne – D'Iberville » vient
+de deux points relevés.
 
 `annee` (facultatif) : construction, une année (`2026`) ou un texte qui la
 contient (`"août 2026"`), affichée « Construite en » dans le popup ; la vue
