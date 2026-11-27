@@ -41,6 +41,8 @@ Même chose pour Rouen (Gascon – Bennett, Gascon – D'Iberville), Larivière
 (De Lorimier – Parthenais – Fullum – Dufresne) et Dufresne (Larivière –
 Rouen), ajoutées le 27 novembre 2026 ; le « Lien Dufresne – D'Iberville » vient
 de deux points relevés.
+La piste « Gauthier (ouest de Papineau) » (27 novembre 2026) va d'un point
+relevé dans le parc jusqu'au bout de « Gauthier - Ouest » à Papineau.
 
 `annee` (facultatif) : construction, une année (`2026`) ou un texte qui la
 contient (`"août 2026"`), affichée « Construite en » dans le popup ; la vue
