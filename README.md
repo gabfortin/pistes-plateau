@@ -101,6 +101,8 @@ sa date) si un service externe est ajouté.
   [MapLibre GL JS](https://maplibre.org) (BSD-3-Clause) ; fond [OpenFreeMap](https://openfreemap.org),
   © [OpenMapTiles](https://www.openmaptiles.org), données © [OpenStreetMap](https://www.openstreetmap.org/copyright)
 
+Repères dans le code : [`CODE.md`](CODE.md) (le code publié n'a pas de commentaires ; les fichiers communs sont expliqués dans `outils/communs/CODE.md`).
+
 ## Auteur
 
 Développé par [Gabriel Fortin](https://gabfortin.com).

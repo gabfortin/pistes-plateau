@@ -16,7 +16,6 @@ const TYPE_DEFINITIONS = {
   '6c': { label: 'Piste bidirectionnelle partagée avec piétons',                                 color: '#a3e635', weight: 6, dashArray: null   },
   '7':  { label: 'Piste unidirectionnelle protégée',                                             color: '#0891b2', weight: 6, dashArray: null,   arrow: true },
   '8':  { label: 'Deux pistes unidirectionnelles protégées',                                     color: '#164e63', weight: 8, dashArray: null   },
-  // Piste à venir dont l'aménagement n'est pas encore décidé ("type": null dans a-venir.json)
   '?':  { label: 'Type à déterminer',                                                            color: '#94a3b8', weight: 5, dashArray: '2 6' },
 };
 
@@ -28,31 +27,23 @@ const INTERSECTION_TYPES = {
   '3': { label: 'Intersection non gérée avec créneau vélo', color: '#f59e0b', dashArray: null, description: 'Aucun feu de circulation ni panneau d\'arrêt, mais un créneau sans autos permet aux cyclistes de traverser' },
 };
 
-// ── Map setup ─────────────────────────────────────────────────────────────────
-
 const map = L.map('map', { zoomControl: false }).setView([45.5202, -73.5862], 14);
 L.control.zoom({ position: 'bottomright' }).addTo(map);
-
-// Fond de carte : OpenFreeMap (données OpenStreetMap), posé par le composant vendor/carte/ avec son crédit
 
 const headerEl = document.querySelector('.gf-header');
 const isMobile = () => window.matchMedia('(max-width: 760px)').matches;
 
-// Le bandeau flotte au-dessus de la carte (et peut faire 2 lignes en mobile) : on en tient compte pour l'auto-pan
 function popupOptions() {
   const topPad = (headerEl ? headerEl.offsetHeight : 76) + 16;
   return { autoPanPaddingTopLeft: [24, topPad], autoPanPaddingBottomRight: [24, 24] };
 }
 
-// Padding de fitBounds : bandeau en haut, panneau latéral à gauche s'il est ouvert (desktop)
 function fitPadding() {
   const top = (headerEl ? headerEl.offsetHeight : 76) + 32;
   const sidebarOpen = !isMobile() && !document.body.classList.contains('gf-sidebar-collapsed');
   const left = sidebarOpen ? document.getElementById('gfSidebar').offsetWidth + 48 : 40;
   return { paddingTopLeft: [left, top], paddingBottomRight: [40, 40] };
 }
-
-// ── State ─────────────────────────────────────────────────────────────────────
 
 map.createPane('intersectionsPane');
 map.getPane('intersectionsPane').style.zIndex = 450;
@@ -103,11 +94,6 @@ map.on('zoomend', () => {
   });
 });
 
-// ── Lecture des données JSON ──────────────────────────────────────────────────
-// pistes.json, a-venir.json : [{ nom, type, coords: [[lat, lng], ...], … }]
-// intersections.json        : [{ nom, type, coord: [lat, lng] }]
-// Format complet et champs des pistes à venir : DONNEES.md.
-
 function estCoord(c) {
   return Array.isArray(c) && c.length === 2 && c.every((n) => typeof n === 'number' && isFinite(n));
 }
@@ -118,14 +104,14 @@ function lirePistes(json, aVenir = false) {
     .filter((p) => p && typeof p.nom === 'string' && Array.isArray(p.coords) && p.coords.filter(estCoord).length >= 2)
     .map((p) => ({
       name: p.nom.trim(),
-      type: p.type == null || p.type === '' ? '?' : String(p.type).toLowerCase(),   // '?' = type à déterminer
+      type: p.type == null || p.type === '' ? '?' : String(p.type).toLowerCase(),
       coords: p.coords.filter(estCoord),
       aVenir,
-      adoption: p.adoption || null,     // date d'adoption en conseil (AAAA-MM-JJ)
-      prevu: p.prevu || null,           // construction prévue (pistes à venir) : 2027 ou un texte comme « été 2029 »
-      annee: p.annee || null,           // construction (pistes réalisées) : 2026 ou un texte comme « août 2026 »
-      source: p.source || null,         // résolution, lien ou document
-      remplace: Array.isArray(p.remplace) ? p.remplace : [],   // noms de pistes actuelles remplacées
+      adoption: p.adoption || null,
+      prevu: p.prevu || null,
+      annee: p.annee || null,
+      source: p.source || null,
+      remplace: Array.isArray(p.remplace) ? p.remplace : [],
     }));
 }
 
@@ -145,8 +131,6 @@ function dateFr(iso) {
   if (!m) return iso;
   return new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString('fr-CA', { day: 'numeric', month: 'long', year: 'numeric' });
 }
-
-// ── Intersection renderer ─────────────────────────────────────────────────────
 
 function renderIntersections(intersections) {
   intersectionLayerGroup.clearLayers();
@@ -215,8 +199,6 @@ function renderIntersections(intersections) {
   });
 }
 
-// ── Renderer ──────────────────────────────────────────────────────────────────
-
 function renderPistes(pistes) {
   layerGroup.clearLayers();
   polylineRefs = [];
@@ -253,7 +235,6 @@ function renderPistes(pistes) {
 
     const w = weightForZoom(def.weight, map.getZoom());
 
-    // Piste à venir : halo violet pointillé autour du tracé, en plus du style de son type
     const glowLine = L.polyline(piste.coords, piste.aVenir ? {
       color: AVENIR_COLOR,
       weight: w + 8,
@@ -315,7 +296,6 @@ function renderPistes(pistes) {
       decoratorRefs.push({ decorator, color: def.color });
     }
 
-    // Sidebar list item
     const li = document.createElement('li');
 
     const dot = document.createElement('span');
@@ -347,14 +327,11 @@ function renderPistes(pistes) {
   });
 }
 
-// ── Legend ────────────────────────────────────────────────────────────────────
-
 function buildLegend() {
   const container = document.getElementById('legend-items');
 
   TYPE_ORDER.forEach((typeNum) => {
     const def = TYPE_DEFINITIONS[typeNum];
-    // Chaque type est une case à cocher : décochée, ses pistes sont masquées (dans toutes les vues)
     const item = document.createElement('label');
     item.className = 'legend-item legend-filtre';
     const box = document.createElement('input');
@@ -396,7 +373,6 @@ function buildLegend() {
     container.appendChild(item);
   });
 
-  // Piste à venir (vue « À venir »)
   const avenirItem = document.createElement('div');
   avenirItem.className = 'legend-item legend-avenir';
   avenirItem.innerHTML = '<div class="legend-line-wrap"><div class="legend-line legend-line-avenir"></div></div>' +
@@ -439,8 +415,6 @@ function buildDashGradient(color, dashArray) {
   return `repeating-linear-gradient(to right, ${color} 0%, ${color} ${pct}%, transparent ${pct}%, transparent 100%)`;
 }
 
-// ── File loading (secours : fichiers JSON choisis sur le disque) ───────────────
-
 function lireFichierJSON(input, traiter) {
   input.addEventListener('change', (e) => {
     const file = e.target.files[0];
@@ -458,8 +432,6 @@ function lireFichierJSON(input, traiter) {
 lireFichierJSON(document.getElementById('file-input'), (json) => { donnees.actuelles = lirePistes(json); afficher(); });
 lireFichierJSON(document.getElementById('avenir-file-input'), (json) => { donnees.aVenir = lirePistes(json, true); afficher(); });
 lireFichierJSON(document.getElementById('intersection-file-input'), (json) => renderIntersections(lireIntersections(json)));
-
-// ── Sidebar toggle (ouverte par défaut sur desktop, fermée sur mobile) ────────
 
 const sidebarToggle = document.getElementById('gfSidebarToggle');
 const sidebar = document.getElementById('gfSidebar');
@@ -484,11 +456,8 @@ sidebarToggle.addEventListener('click', toggleSidebar);
 sidebarScrim.addEventListener('click', () => setSidebarOpenMobile(false));
 if (isMobile()) sidebarToggle.setAttribute('aria-expanded', 'false');
 
-// Le bouton flottant se place sous le bandeau, dont la hauteur varie en mobile (nav sur 2 lignes)
 const syncHeaderH = () => document.documentElement.style.setProperty('--gf-header-h', headerEl.offsetHeight + 'px');
 new ResizeObserver(syncHeaderH).observe(headerEl);
-
-// ── Filtre par type (cases de la légende) ─────────────────────────────────────
 
 const typesMasques = new Set();
 const boutonTousTypes = document.getElementById('legend-tous');
@@ -507,15 +476,9 @@ boutonTousTypes.addEventListener('click', () => {
   afficher();
 });
 
-// ── Vues : « Actuel », « À venir » (actuelles + adoptées en conseil) et
-//    « Mandat 2025-2029 » (seulement les pistes construites ou prévues pendant le mandat) ──
-
 const AVENIR_COLOR = '#a855f7';
-// Le mandat commence avec l'élection du 2 novembre 2025, après la saison des travaux : on compte
-// les pistes construites (annee) ou prévues (prevu) de 2026 à 2029. Une piste de 2025 relève du mandat précédent.
 const MANDAT = { label: 'Mandat 2025-2029', premiereAnnee: 2026, derniereAnnee: 2029 };
 const VUES = ['actuel', 'a-venir', 'mandat'];
-// annee / prevu : un nombre (2027) ou un texte qui contient l'année (« été 2029 », « août 2026 »)
 const anneeDe = (v) => { const m = /\b(\d{4})\b/.exec(String(v ?? '')); return m ? +m[1] : null; };
 const dansMandat = (v) => { const an = anneeDe(v); return an !== null && an >= MANDAT.premiereAnnee && an <= MANDAT.derniereAnnee; };
 const donnees = { actuelles: [], aVenir: [] };
@@ -524,21 +487,18 @@ let vue = VUES.includes(new URLSearchParams(location.search).get('vue')) ? new U
 function afficher() {
   let liste = donnees.actuelles;
   if (vue === 'a-venir') {
-    // Une piste à venir peut remplacer une piste actuelle (champ « remplace ») : on masque l'ancienne
     const remplacees = new Set(donnees.aVenir.flatMap((p) => p.remplace));
     liste = donnees.actuelles.filter((p) => !remplacees.has(p.name)).concat(donnees.aVenir);
   } else if (vue === 'mandat') {
     liste = donnees.actuelles.filter((p) => dansMandat(p.annee))
       .concat(donnees.aVenir.filter((p) => dansMandat(p.prevu)));
   }
-  // Types décochés dans la légende (un type inconnu reste toujours visible)
   liste = liste.filter((p) => !typesMasques.has(p.type));
   renderPistes(liste);
   document.body.classList.toggle('vue-a-venir', vue === 'a-venir' || vue === 'mandat');
   document.body.classList.toggle('vue-mandat', vue === 'mandat');
   document.getElementById('piste-titre').textContent = vue === 'mandat' ? 'Construites pendant le mandat' : 'Pistes';
   document.getElementById('avenir-titre').textContent = vue === 'mandat' ? 'Prévues d\'ici la fin du mandat' : 'Pistes à venir';
-  // Vue « Mandat » : seulement les nouvelles pistes (pas les intersections dangereuses)
   if (vue === 'mandat') map.removeLayer(intersectionLayerGroup); else intersectionLayerGroup.addTo(map);
   document.querySelectorAll('.gf-vue-btn').forEach((b) => {
     const actif = b.dataset.vue === vue;
@@ -562,8 +522,6 @@ function chargerJSON(url) {
     return r.json();
   });
 }
-
-// ── Init ──────────────────────────────────────────────────────────────────────
 
 buildLegend();
 

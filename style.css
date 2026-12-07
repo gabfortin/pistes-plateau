@@ -17,9 +17,8 @@
   --shadow-pop: 0 20px 50px -18px rgba(11, 17, 32, 0.35);
   --ease: cubic-bezier(.16, .84, .44, 1);
   --gap: 16px;
-  --sidebar-w: 300px; /* plus large que le standard (260px) : légende et noms de rues longs */
+  --sidebar-w: 300px;
 
-  /* Mode sombre (MAP-DESIGN-SYSTEM.md, section « Mode sombre ») */
   color-scheme: light;
   --brand-ink: var(--brand-dark);
   --brand-glow: rgba(29, 78, 216, 0.6);
@@ -39,7 +38,6 @@
   --danger-hover: rgba(254, 226, 226, 0.6);
 }
 
-/* Valeurs du « dashboard verre » (requetes-311/docs/glass.css). */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
@@ -64,7 +62,6 @@
     --attribution-bg: rgba(24, 33, 29, 0.75);
     --map-bg: #0b1310;
     --tile-filter: invert(1) hue-rotate(180deg) saturate(0.35) brightness(0.88) contrast(0.92);
-    /* Halo clair : les tracés foncés de la légende (6b, 8…) restent visibles sur fond sombre */
     --line-halo: drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.4));
     --danger-ink: #fca5a5;
     --danger-bg: rgba(239, 68, 68, 0.16);
@@ -83,7 +80,6 @@ html, body {
 .leaflet-tile-pane { filter: var(--tile-filter); }
 .leaflet-overlay-pane svg { filter: var(--line-halo); }
 
-/* ---------- Header ---------- */
 .gf-header {
   position: fixed;
   top: var(--gap); left: var(--gap); right: var(--gap);
@@ -96,7 +92,6 @@ html, body {
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow);
 }
-/* Burger : en haut à droite du panneau quand il est ouvert ; bouton flottant sous le bandeau quand il est fermé */
 .gf-sidebar-toggle {
   position: fixed; z-index: 960;
   top: calc(var(--gap) * 2 + 70px); left: calc(var(--gap) + var(--sidebar-w) - 44px);
@@ -153,7 +148,6 @@ html, body {
 }
 .gf-back:hover { background: var(--glass-strong); transform: translateY(-1px); }
 
-/* ---------- Bouton "i" + modale ---------- */
 .gf-info-btn {
   position: relative;
   display: flex; align-items: center; justify-content: center;
@@ -208,7 +202,6 @@ html, body {
   .gf-info-btn svg { width: 14px; height: 14px; }
 }
 
-/* « i » à 8 px du bouton « Me supporter » (MAP-DESIGN-SYSTEM.md) : l'écart de la barre est de 14 px */
 .gf-don-btn + .gf-info-btn { margin-left: -6px; }
 
 @media (max-width: 760px) {
@@ -220,7 +213,6 @@ html, body {
   .gf-header-spacer { display: none; }
 }
 
-/* ---------- Sidebar ---------- */
 .gf-sidebar {
   position: fixed;
   top: calc(var(--gap) * 2 + 60px); left: var(--gap); bottom: var(--gap);
@@ -243,7 +235,6 @@ html, body {
 .gf-sidebar-header {
   display: flex; align-items: center; justify-content: space-between; padding: 18px 18px 8px;
 }
-/* Le premier titre partage sa ligne avec le burger : on lui laisse la place */
 .gf-sidebar > .gf-sidebar-header:first-child { padding-right: 56px; }
 .gf-sidebar-header h2 {
   margin: 0; font-size: .72rem; font-weight: 700; text-transform: uppercase;
@@ -281,7 +272,6 @@ html, body {
 }
 .empty-hint:hover { background: none !important; transform: none !important; }
 
-/* ---------- Légende ---------- */
 .gf-legend { display: flex; flex-direction: column; gap: 2px; padding: 0 14px 14px; }
 .legend-item { display: flex; align-items: center; gap: 10px; padding: 4px 4px; border-radius: var(--radius-sm); }
 .legend-line-wrap, .legend-circle-wrap {
@@ -294,7 +284,6 @@ html, body {
 .legend-arrow { margin-left: 4px; color: var(--ink-500); }
 .legend-separator { height: 1px; background: var(--glass-border); margin: 6px 0; }
 
-/* ---------- Chargement de fichiers ---------- */
 .gf-file-labels { display: flex; gap: 8px; padding: 4px 14px 18px; }
 .gf-file-label {
   flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px;
@@ -327,7 +316,6 @@ html, body {
   .gf-sidebar-list li { padding: 10px 8px; }
 }
 
-/* ---------- Credits badge ---------- */
 .watermark {
   position: fixed; left: var(--gap); bottom: var(--gap); z-index: 900;
   display: flex; align-items: center; gap: 8px;
@@ -355,7 +343,6 @@ html, body {
   .watermark { left: 10px; bottom: 10px; }
 }
 
-/* ---------- Leaflet overrides ---------- */
 .leaflet-control-zoom {
   border: 1px solid var(--glass-border) !important; border-radius: var(--radius-sm) !important;
   background: var(--glass-strong) !important; backdrop-filter: var(--glass-blur) !important; -webkit-backdrop-filter: var(--glass-blur) !important;
@@ -371,12 +358,11 @@ html, body {
   border-radius: var(--radius-sm) 0 0 0 !important;
 }
 
-/* ---------- Popup ---------- */
 .leaflet-popup-content-wrapper {
   background: var(--glass-strong); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid var(--glass-border); border-radius: 16px;
   box-shadow: var(--glass-shadow), var(--shadow-pop);
-  color: var(--ink-900); /* Leaflet impose #333, illisible en sombre */
+  color: var(--ink-900);
 }
 .leaflet-popup-tip { background: var(--glass-strong); }
 .leaflet-popup-content { margin: 16px 18px; width: min(260px, calc(100vw - 72px)) !important; font-family: 'Inter', sans-serif; }
@@ -398,7 +384,6 @@ html, body {
 .gf-pop-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
 .gf-pop-note { margin: 8px 0 0; font-size: .78rem; line-height: 1.5; color: var(--ink-500); }
 
-/* ---------- Vues « Actuel » / « À venir » (barre du haut) ---------- */
 .gf-vue {
   display: inline-flex; padding: 3px; gap: 2px; border-radius: 999px;
   background: var(--glass); border: 1px solid var(--glass-border); box-shadow: var(--shadow-soft);
@@ -414,13 +399,12 @@ html, body {
 .gf-vue-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 @media (max-width: 760px) {
   .gf-header { flex-wrap: wrap; }
-  .gf-brand { flex: 1 1 0; min-width: 0; }   /* le titre rétrécit : le bouton « i » reste sur la 1re ligne */
+  .gf-brand { flex: 1 1 0; min-width: 0; }
   .gf-brand-text { min-width: 0; }
   .gf-vue { order: 10; flex: 1 1 100%; }
   .gf-vue-btn { flex: 1 1 0; }
 }
 
-/* Section et légende des pistes à venir : visibles seulement dans la vue « À venir » */
 .gf-avenir-section, .legend-avenir { display: none; }
 body.vue-a-venir .gf-avenir-section { display: block; }
 body.vue-a-venir .legend-avenir { display: flex; }
@@ -435,7 +419,6 @@ body.vue-a-venir .legend-avenir { display: flex; }
 }
 .gf-file-labels { flex-wrap: wrap; }
 
-/* Vue « Mandat 2025-2029 » : seulement les nouvelles pistes */
 .gf-vue-btn[data-vue="mandat"].active { background: linear-gradient(140deg, #34d399, #047857); box-shadow: 0 4px 12px -4px rgba(4, 120, 87, .6); }
 body.vue-mandat .gf-intersections-section,
 body.vue-mandat .legend-separator,
@@ -447,7 +430,6 @@ body.vue-mandat .legend-intersection { display: none; }
   .gf-vue-btn .lib-court { display: inline; }
 }
 
-/* Filtre par type : cases dans la légende */
 .legend-filtre { cursor: pointer; transition: background .18s var(--ease); }
 .legend-filtre:hover { background: var(--surface-hover); }
 .legend-filtre input { width: 15px; height: 15px; margin: 0; flex-shrink: 0; accent-color: var(--brand-dark); cursor: pointer; }
